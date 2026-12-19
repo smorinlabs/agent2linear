@@ -25,13 +25,14 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
       - run: npm ci --no-audit --no-fund
-      - run: npx tsc --noEmit
-      - run: npx eslint src --ext .ts,.tsx
-      - run: npx vitest run
-      - run: npx tsup
+      - run: just typecheck
+      - run: just lint
+      - run: just test
+      - run: just build
       # Offline/hermetic E2E against the built CLI (dist/index.js). Needs NO secret —
       # each script unsets LINEAR_API_KEY and sandboxes HOME/XDG in its own temp root,
       # so the runner executes them concurrently. Runs on both Node versions.
       # Includes the publishable-tier CLI Standard conformance fixtures (M36 / R9.14).
-      - run: node tests/scripts/run-e2e-cli.mjs
+      - run: just e2e-cli

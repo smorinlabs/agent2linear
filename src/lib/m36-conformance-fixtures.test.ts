@@ -25,7 +25,8 @@ describe('[RLS-STD-FIXTURES] permanent built-CLI conformance evidence', () => {
   const runner = readFileSync(resolve(e2eRunner), 'utf8');
 
   it('runs the built-CLI E2E runner in ordinary CI', () => {
-    expect(workflow).toContain(`node ${e2eRunner}`);
+    expect(workflow).toContain('just e2e-cli');
+    expect(readFileSync(resolve('justfile'), 'utf8')).toContain(`node ${e2eRunner}`);
   });
 
   it.each(permanentFixtures)('runs %s in ordinary CI', fixture => {
